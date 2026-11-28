@@ -10,15 +10,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MedStreak" />
   <script>
-    /* Theme VOR dem ersten Paint setzen — verhindert Hell/Dunkel-Flash beim Start */
+    /* Theme VOR dem ersten Paint setzen — verhindert Hell/Dunkel-Flash beim Start.
+       Ohne feste Wahl entscheidet die Geräteeinstellung. */
     (function () {
-      var t = 'dark';
+      var t = null;
       try {
         var raw = localStorage.getItem('medstreak_v3');
-        var saved = raw && JSON.parse(raw).settings && JSON.parse(raw).settings.theme;
-        if (saved === 'dark' || saved === 'light') t = saved;
-        else t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        var s = (raw && JSON.parse(raw).settings) || {};
+        if (s.themeMode === 'light' || s.themeMode === 'dark') t = s.themeMode;
+        else if (!s.themeMode && s.themeManual && (s.theme === 'light' || s.theme === 'dark'))
+          t = s.theme;   // Altbestand mit eigener Wahl, noch nicht migriert
       } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -966,6 +969,8 @@
 
     .stat-card.coins .stat-value { color: var(--gold); }
 
+    .theme-modes .type-btn { padding: 10px 4px; font-size: 12.5px; }
+
     /* ─── DESKTOP FRAME ──────────────────────────────── */
     @media (min-width: 480px) {
       body { background: var(--bg); }
@@ -1188,13 +1193,18 @@
     <div class="section">
       <div class="section-header"><div class="section-title">Einstellungen</div></div>
       <div class="settings-card">
-        <div class="settings-row">
-          <div class="settings-label">🌙 Dunkler Modus</div>
-          <button class="toggle" id="theme-toggle" onclick="toggleTheme()"></button>
+        <div class="settings-row" style="display:block;">
+          <div class="settings-label" style="margin-bottom:11px;">🌓 Erscheinungsbild</div>
+          <div class="type-toggle theme-modes" role="group" aria-label="Erscheinungsbild">
+            <button class="type-btn" id="theme-mode-auto"  onclick="setThemeMode('auto')">Automatisch</button>
+            <button class="type-btn" id="theme-mode-light" onclick="setThemeMode('light')">Hell</button>
+            <button class="type-btn" id="theme-mode-dark"  onclick="setThemeMode('dark')">Dunkel</button>
+          </div>
+          <div class="field-hint" id="theme-hint" style="margin:10px 0 0;"></div>
         </div>
         <div class="settings-row">
           <div class="settings-label">App-Version</div>
-          <div class="settings-value">2.0.0</div>
+          <div class="settings-value">2.1.0</div>
         </div>
       </div>
     </div>
@@ -1454,7 +1464,7 @@
 <script>
 // ─── CONSTANTS ───────────────────────────────────────────
 const STORAGE_KEY = 'medstreak_v3';
-const SCHEMA = 4;
+const SCHEMA = 5;
 
 // Preise in Münzen (nicht in XP – XP ist reiner Punktestand, siehe awardXP)
 const PRICE_SHIELD = 60;
@@ -1509,7 +1519,7 @@ function blankState() {
     lastCheckDate: null,
     xpLedger: {},        // { 'YYYY-MM-DD': { medId|__bonus__: xpBetrag } } – macht Rücknahmen exakt
     checkins: {},        // { 'YYYY-MM-DD': { goalId: 1..5 } } – Wochen-Wirkungscheck
-    settings: { theme: null },
+    settings: { themeMode: 'auto', theme: null },
     earnedAchievements: [],
     shieldsUsed: 0,
   };
@@ -1557,9 +1567,14 @@ function migrateState() {
     state.longestStreak = Math.max(state.longestStreak || 0, computeLongestStreakFromLog());
   }
 
-  // Ohne eigene Wahl der Systemeinstellung folgen statt hart auf Dunkel zu setzen
-  if (!state.settings.theme)
-    state.settings.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  if (from < 5) {
+    /* Erscheinungsbild folgt künftig standardmäßig dem Gerät. Nur wer vorher
+       selbst umgeschaltet hatte, behält seine feste Wahl. */
+    state.settings.themeMode = state.settings.themeManual
+      ? (state.settings.theme === 'light' ? 'light' : 'dark')
+      : 'auto';
+    delete state.settings.themeManual;
+  }
 
   state.schema = SCHEMA;
 }
@@ -2415,12 +2430,14 @@ function importData(e) {
         'Importieren', true);
       if (!ok) { e.target.value = ''; return; }
       exportData(true);                       // Sicherheitskopie vor dem Überschreiben
-      const theme = state.settings?.theme;
-      state = { ...blankState(), ...imported };
+      // Erscheinungsbild ist eine Geräte-, keine Datensache – Wahl dieses Geräts behalten
+      const mode = currentThemeMode();
+      const fromSchema = imported.schema || 3;
+      state = { ...blankState(), ...imported, schema: fromSchema };
       migrateState();
-      if (theme) state.settings.theme = theme;
+      state.settings.themeMode = mode;
       saveState();
-      applyTheme(state.settings.theme);
+      applyTheme();
       _achievementsSilent = true;             // nicht rückwirkend feiern
       render();
       _achievementsSilent = false;
@@ -2442,11 +2459,11 @@ async function resetAll() {
     'Alles löschen', true);
   if (!ok) return;
   if (days || state.meds.length) exportData(true);
-  const theme = state.settings?.theme || 'dark';
+  const mode = currentThemeMode();
   localStorage.removeItem(STORAGE_KEY);
   state = blankState();
-  state.settings.theme = theme;
-  applyTheme(theme);
+  state.settings.themeMode = mode;
+  applyTheme();
   render();
   showToast('Alles zurückgesetzt.');
 }
@@ -2756,29 +2773,55 @@ function selectColor(c, type, el) {
 }
 
 // ─── THEME ───────────────────────────────────────────────
-function applyTheme(theme) {
+function systemTheme() {
+  try { return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  catch (e) { return 'dark'; }
+}
+
+/* 'auto' folgt dem Gerät, 'light'/'dark' sind feste Wahl des Nutzers */
+function currentThemeMode() {
+  const m = state.settings.themeMode;
+  return (m === 'light' || m === 'dark') ? m : 'auto';
+}
+
+function applyTheme() {
+  const mode = currentThemeMode();
+  const theme = mode === 'auto' ? systemTheme() : mode;
   document.documentElement.setAttribute('data-theme', theme);
-  const tg = document.getElementById('theme-toggle');
-  if (tg) tg.classList.toggle('on', theme === 'dark');
+  // Spiegel für das Skript im <head>, das vor dem ersten Paint läuft
+  state.settings.theme = theme;
   // BUG FIX: iOS färbt die Statusleisten-/Systemflächen der PWA nach diesem
   // Meta-Tag. War es statisch, blieb beim Themenwechsel ein falscher Rand stehen.
   const meta = document.getElementById('meta-theme-color');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#3b1f96' : '#4c23b5');
-  state.settings.theme = theme;
+  renderThemeModes(mode, theme);
 }
 
-function toggleTheme() {
-  const next = state.settings.theme === 'dark' ? 'light' : 'dark';
-  state.settings.themeManual = true;
-  applyTheme(next);
+function setThemeMode(mode) {
+  state.settings.themeMode = mode;
+  applyTheme();
   saveState();
 }
 
-// Solange der Nutzer nicht selbst umgestellt hat, der Systemeinstellung folgen
-try {
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (!state.settings.themeManual) { applyTheme(e.matches ? 'dark' : 'light'); saveState(); }
+function renderThemeModes(mode, theme) {
+  ['auto', 'light', 'dark'].forEach(m => {
+    const btn = document.getElementById('theme-mode-' + m);
+    if (!btn) return;
+    btn.classList.toggle('selected', m === mode);
+    btn.setAttribute('aria-pressed', String(m === mode));
   });
+  const hint = document.getElementById('theme-hint');
+  if (hint) hint.textContent = mode === 'auto'
+    ? `Folgt der Einstellung deines Geräts – aktuell ${theme === 'dark' ? 'dunkel' : 'hell'}.`
+    : 'Feste Wahl, unabhängig vom Gerät.';
+}
+
+// Wechselt das Gerät zwischen Hell und Dunkel, zieht die App im Auto-Modus mit
+try {
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onSystemChange = () => { if (currentThemeMode() === 'auto') { applyTheme(); saveState(); } };
+  if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+  else if (mq.addListener) mq.addListener(onSystemChange); // ältere iOS-Versionen
 } catch (e) {}
 
 /* Zeigt die eingestellten Zeiten, damit man sie in die iOS-Uhr übernehmen kann */
@@ -3244,7 +3287,7 @@ loadState();
 checkDailyReset();
 
 // Apply theme before render to avoid flash
-applyTheme(state.settings.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+applyTheme();
 
 render();
 renderReminderTimes();
