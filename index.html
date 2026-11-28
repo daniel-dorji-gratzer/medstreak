@@ -849,6 +849,123 @@
     }
     .pop { animation: pop 0.28s ease; }
 
+    /* ─── BANNER ──────────────────────────────────────── */
+    .banners { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 9px; }
+    .banners:empty { display: none; }
+    .banner {
+      display: flex; align-items: flex-start; gap: 11px; width: 100%;
+      padding: 13px 15px; border-radius: var(--radius-sm);
+      background: var(--surface); border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card); text-align: left;
+      font-family: inherit; color: var(--text);
+    }
+    .banner-icon { font-size: 18px; line-height: 1.25; flex-shrink: 0; }
+    .banner-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .banner-body b { font-size: 14px; font-weight: 750; letter-spacing: -0.25px; }
+    .banner-body span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .banner.warn { border-color: rgba(245,165,36,0.42); background: linear-gradient(135deg, rgba(245,165,36,0.1), transparent 60%); }
+    .banner.action { cursor: pointer; border-color: rgba(109,94,252,0.4); background: linear-gradient(135deg, rgba(109,94,252,0.12), transparent 60%); align-items: center; }
+    .banner.action:active { transform: scale(0.99); }
+    .banner-cta {
+      flex-shrink: 0; align-self: center; font-size: 12px; font-weight: 750; color: var(--primary);
+      background: var(--surface2); border: 1px solid var(--border-soft);
+      padding: 6px 12px; border-radius: 99px;
+    }
+
+    /* ─── EINNAHMEFREI / HINWEISE ─────────────────────── */
+    .rest-note {
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius-sm); padding: 18px 16px; margin-bottom: 10px;
+      font-size: 13.5px; color: var(--muted); text-align: center; line-height: 1.5;
+    }
+    .undo-hint { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .med-card.resting { opacity: 0.72; }
+    .dot.rest { background: var(--surface3); opacity: 0.6; }
+
+    .med-supply {
+      display: flex; justify-content: space-between; gap: 10px;
+      margin-top: 11px; padding: 8px 11px; border-radius: 10px;
+      background: var(--surface2); font-size: 11.5px; color: var(--muted); font-weight: 600;
+    }
+    .med-supply.low { background: rgba(245,165,36,0.13); color: var(--gold); }
+
+    .cal-day.rest { background: transparent; color: var(--muted); opacity: 0.35; box-shadow: inset 0 0 0 1px var(--border-soft); }
+    .cal-day.shielded { background: rgba(79,163,247,0.22); color: #7cc0ff; }
+
+    /* ─── FORMULAR-ERGÄNZUNGEN ────────────────────────── */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-hint { font-size: 11.5px; color: var(--muted); margin: -8px 0 15px; line-height: 1.45; }
+    .inline-toggle {
+      border: 1px solid var(--border-soft); border-radius: var(--radius-sm);
+      background: var(--surface2); margin-bottom: 15px; padding: 13px 15px;
+    }
+    .modal-lead { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin: -8px 0 18px; }
+    .settings-note { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 7px; }
+    .btn-primary.danger {
+      background: linear-gradient(135deg, #f05252, #c81e1e);
+      box-shadow: 0 6px 20px -6px rgba(240,82,82,0.7);
+    }
+
+    .reminder-list { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
+    .reminder-row {
+      display: flex; align-items: center; gap: 9px;
+      background: var(--surface2); border-radius: 10px; padding: 9px 12px; font-size: 13px;
+    }
+    .reminder-name { flex: 1; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reminder-time { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .reminder-freq { font-size: 11px; color: var(--muted); }
+
+    /* ─── WOCHEN-CHECK ────────────────────────────────── */
+    .checkin-item {
+      background: var(--surface2); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px;
+    }
+    .checkin-goal { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .checkin-emoji { font-size: 20px; }
+    .checkin-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.25px; }
+    .checkin-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .checkin-btn {
+      padding: 10px 0; border-radius: 12px; font-size: 21px; line-height: 1;
+      background: var(--surface); border: 2px solid var(--border-soft); cursor: pointer;
+      transition: border-color 0.15s, transform 0.18s var(--spring), background 0.15s;
+      filter: grayscale(0.7); opacity: 0.75;
+    }
+    .checkin-btn.selected {
+      border-color: var(--primary); background: rgba(109,94,252,0.12);
+      transform: scale(1.1); filter: none; opacity: 1;
+    }
+
+    /* ─── WIRKUNGSVERLAUF ─────────────────────────────── */
+    .effect-card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 15px 16px; margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .effect-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .effect-emoji { font-size: 20px; }
+    .effect-info { flex: 1; min-width: 0; }
+    .effect-name { font-size: 15px; font-weight: 750; letter-spacing: -0.3px; }
+    .effect-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .effect-score { font-size: 22px; font-weight: 800; letter-spacing: -0.8px; }
+    .effect-score span { font-size: 12px; opacity: 0.55; font-weight: 700; }
+    .effect-chart { width: 100%; height: 46px; display: block; overflow: visible; }
+    .effect-legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 9px;
+      font-size: 10.5px; color: var(--muted); font-weight: 600;
+    }
+    .effect-legend span { display: flex; align-items: center; gap: 5px; }
+    .effect-legend i { width: 11px; height: 2.5px; border-radius: 2px; display: inline-block; }
+    .effect-legend i.dashed {
+      background: repeating-linear-gradient(90deg, var(--muted) 0 3px, transparent 3px 6px);
+      height: 2px;
+    }
+    .trend { font-weight: 750; }
+    .trend.up { color: var(--success); }
+    .trend.down { color: var(--danger); }
+    .trend.flat { color: var(--muted); }
+
+    .stat-card.coins .stat-value { color: var(--gold); }
+
     /* ─── DESKTOP FRAME ──────────────────────────────── */
     @media (min-width: 480px) {
       body { background: var(--bg); }
@@ -907,10 +1024,10 @@
       <div class="stat-value" id="stat-xp">0</div>
       <div class="stat-label">Gesamt-XP</div>
     </div>
-    <div class="stat-card shield">
-      <span class="stat-icon">🛡️</span>
-      <div class="stat-value" id="stat-shields">0</div>
-      <div class="stat-label">Shields</div>
+    <div class="stat-card coins">
+      <span class="stat-icon">🪙</span>
+      <div class="stat-value" id="stat-coins">0</div>
+      <div class="stat-label">Münzen</div>
     </div>
   </div>
 
@@ -935,6 +1052,7 @@
 
   <!-- ── VIEW: HEUTE ─────────────────────────────────── -->
   <div id="view-home" class="view active">
+    <div id="banners" class="banners"></div>
     <div class="section">
       <div class="section-header">
         <div class="section-title">Meine Medikamente</div>
@@ -1001,6 +1119,11 @@
       <div id="stats-goals-list"></div>
     </div>
 
+    <div class="section" id="effect-section" style="display:none;">
+      <div class="section-header"><div class="section-title">Wirkung</div></div>
+      <div id="effect-list"></div>
+    </div>
+
     <div class="section">
       <div class="section-header"><div class="section-title">Achievements</div></div>
       <div class="achievements-grid" id="achievements-grid"></div>
@@ -1017,7 +1140,10 @@
     <div class="section">
       <div class="section-header">
         <div class="section-title">Shop</div>
-        <div style="font-size:13px;font-weight:700;color:var(--gold);">⭐ <span id="shop-xp">0</span> XP</div>
+        <div style="font-size:13px;font-weight:800;color:var(--gold);">🪙 <span id="shop-coins">0</span> Münzen</div>
+      </div>
+      <div class="field-hint" style="margin:-4px 0 12px;">
+        Du verdienst 1 Münze pro Einnahme und 3 für einen vollständigen Tag. Deine XP bleiben davon unberührt.
       </div>
       <div class="shop-card">
         <div class="shop-icon">🛡️</div>
@@ -1026,7 +1152,7 @@
           <div class="shop-desc">Schützt deinen Streak für einen verpassten Tag.</div>
         </div>
         <div class="shop-right">
-          <div class="shop-cost">⭐ 200</div>
+          <div class="shop-cost">🪙 60</div>
           <button class="btn-buy" id="buy-shield-btn" onclick="buyShield()">Kaufen</button>
         </div>
       </div>
@@ -1037,7 +1163,7 @@
           <div class="shop-desc">Doppelte XP für den nächsten Tag.</div>
         </div>
         <div class="shop-right">
-          <div class="shop-cost">⭐ 150</div>
+          <div class="shop-cost">🪙 40</div>
           <button class="btn-buy" id="buy-boost-btn" onclick="buyBoost()">Kaufen</button>
         </div>
       </div>
@@ -1067,12 +1193,24 @@
           <button class="toggle" id="theme-toggle" onclick="toggleTheme()"></button>
         </div>
         <div class="settings-row">
-          <div class="settings-label">🔔 Erinnerungen</div>
-          <button class="toggle" id="notif-toggle" onclick="toggleNotifications()"></button>
-        </div>
-        <div class="settings-row">
           <div class="settings-label">App-Version</div>
-          <div class="settings-value">1.4.0</div>
+          <div class="settings-value">2.0.0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">Erinnerungen</div></div>
+      <div class="settings-card">
+        <div class="settings-row" style="display:block;">
+          <div class="settings-label">🔔 Warum es hier keinen Schalter gibt</div>
+          <p class="settings-note">
+            MedStreak läuft vollständig auf deinem Gerät, ohne Server. iOS erlaubt einer
+            Web-App aber keine geplanten Benachrichtigungen ohne Push-Server – ein Schalter
+            hier würde also nichts bewirken. Richte die Erinnerung stattdessen einmalig in
+            der iOS-Uhr oder in „Kurzbefehle“ ein.
+          </p>
+          <div id="reminder-times"></div>
         </div>
       </div>
     </div>
@@ -1124,31 +1262,68 @@
   </nav>
 </div>
 
-<!-- MODAL: MEDIKAMENT HINZUFÜGEN -->
+<!-- MODAL: MEDIKAMENT -->
 <div class="modal-overlay" id="add-med-modal" onclick="maybeCloseModal(event,'add-med-modal')">
   <div class="modal">
     <div class="modal-handle-wrap"><div class="modal-handle"></div></div>
-    <div class="modal-title">Medikament hinzufügen</div>
+    <div class="modal-title" id="med-modal-title">Medikament hinzufügen</div>
     <div class="form-group">
-      <label>Name</label>
+      <label for="med-input-name">Name</label>
       <input type="text" id="med-input-name" placeholder="z.B. Aspirin" maxlength="30" />
     </div>
     <div class="form-group">
-      <label>Dosis</label>
+      <label for="med-input-dose">Dosis</label>
       <input type="text" id="med-input-dose" placeholder="z.B. 100 mg" maxlength="20" />
     </div>
     <div class="form-group">
-      <label>Uhrzeit</label>
+      <label for="med-input-time">Uhrzeit</label>
       <input type="time" id="med-input-time" value="08:00" />
     </div>
     <div class="form-group">
-      <label>Frequenz</label>
-      <select id="med-input-freq">
+      <label for="med-input-freq">Einnahmeplan</label>
+      <select id="med-input-freq" onchange="syncMedFreqUI()">
         <option value="daily">Täglich</option>
         <option value="weekdays">Mo–Fr</option>
         <option value="weekends">Sa–So</option>
+        <option value="custom">Bestimmte Wochentage</option>
       </select>
     </div>
+    <div class="form-group" id="med-days-group" style="display:none;">
+      <label>Wochentage</label>
+      <div class="days-grid" id="med-days-grid"></div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="med-input-start">Beginn</label>
+        <input type="date" id="med-input-start" />
+      </div>
+      <div class="form-group">
+        <label for="med-input-end">Absetzen am (optional)</label>
+        <input type="date" id="med-input-end" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="med-input-stock">Vorrat (Einheiten)</label>
+        <input type="number" id="med-input-stock" min="0" step="1" inputmode="numeric" placeholder="z.B. 90" />
+      </div>
+      <div class="form-group">
+        <label for="med-input-per">Pro Einnahme</label>
+        <input type="number" id="med-input-per" min="1" step="1" inputmode="numeric" value="1" />
+      </div>
+    </div>
+    <div class="field-hint">Leer lassen, wenn du den Vorrat nicht verfolgen möchtest.</div>
+
+    <div class="settings-row inline-toggle">
+      <div>
+        <div class="settings-label">⏸ Pausieren</div>
+        <div class="settings-value">Keine Einnahme einfordern, Verlauf bleibt erhalten</div>
+      </div>
+      <button class="toggle" id="med-pause-toggle" onclick="toggleMedPause()" aria-label="Medikament pausieren"></button>
+    </div>
+
     <div class="form-group">
       <label>Icon</label>
       <div class="emoji-grid" id="med-emoji-grid"></div>
@@ -1157,7 +1332,32 @@
       <label>Farbe</label>
       <div class="color-grid" id="med-color-grid"></div>
     </div>
-    <button class="btn-primary" onclick="saveMed()">Speichern</button>
+    <button class="btn-primary" id="med-save-btn" onclick="saveMed()">Speichern</button>
+    <div id="med-delete-row" style="display:none;margin-top:10px;">
+      <button class="btn-danger" onclick="deleteMedFromModal()">Medikament löschen</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: WOCHEN-CHECK -->
+<div class="modal-overlay" id="checkin-modal" onclick="maybeCloseModal(event,'checkin-modal')">
+  <div class="modal">
+    <div class="modal-handle-wrap"><div class="modal-handle"></div></div>
+    <div class="modal-title">Wochen-Check</div>
+    <p class="modal-lead">Wie stark hat sich dein Ziel in den letzten sieben Tagen bemerkbar gemacht? Die Antwort wird später gegen deine Einnahmequote gestellt.</p>
+    <div id="checkin-list"></div>
+    <button class="btn-primary" onclick="saveCheckin()">Check speichern</button>
+  </div>
+</div>
+
+<!-- MODAL: BESTÄTIGUNG -->
+<div class="modal-overlay" id="confirm-modal" onclick="if(event.target===this)resolveConfirm(false)">
+  <div class="modal">
+    <div class="modal-handle-wrap"><div class="modal-handle"></div></div>
+    <div class="modal-title" id="confirm-title">Bestätigen</div>
+    <p class="modal-lead" id="confirm-text"></p>
+    <button class="btn-primary" id="confirm-ok" onclick="resolveConfirm(true)">OK</button>
+    <button class="btn-sm" style="width:100%;margin-top:10px;padding:14px;" onclick="resolveConfirm(false)">Abbrechen</button>
   </div>
 </div>
 
@@ -1248,12 +1448,28 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="confetti-container" id="confetti-container"></div>
 
 <script>
 // ─── CONSTANTS ───────────────────────────────────────────
 const STORAGE_KEY = 'medstreak_v3';
+const SCHEMA = 4;
+
+// Preise in Münzen (nicht in XP – XP ist reiner Punktestand, siehe awardXP)
+const PRICE_SHIELD = 60;
+const PRICE_BOOST  = 40;
+const COINS_PER_DOSE = 1;
+const COINS_PER_FULL_DAY = 3;
+
+const WEEKDAY_LABELS = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+const CHECKIN_SCALE = [
+  { v:1, icon:'😣', label:'Schlecht' },
+  { v:2, icon:'🙁', label:'Mäßig' },
+  { v:3, icon:'😐', label:'Neutral' },
+  { v:4, icon:'🙂', label:'Gut' },
+  { v:5, icon:'😄', label:'Sehr gut' },
+];
 
 const MED_EMOJIS  = ['💊','🌿','💉','🩺','❤️','🧪','🫀','🦷','🧬','👁️','🩹','🫁'];
 const GOAL_EMOJIS = ['🎯','❤️','🧠','💪','😴','🏃','🩸','🫁','👁️','🦷','⚡','🌟','🌈','🌱','🏥','🩻'];
@@ -1284,31 +1500,81 @@ const ACHIEVEMENTS = [
 ];
 
 // ─── STATE ───────────────────────────────────────────────
-let state = {
-  meds: [], goals: [], log: {},
-  xp: 0, shields: 0, boostDays: 0, streak: 0,
-  lastCheckDate: null,
-  settings: { notifications: false, theme: 'dark' },
-  earnedAchievements: [],
-  shieldsUsed: 0,
-};
+function blankState() {
+  return {
+    schema: SCHEMA,
+    meds: [], goals: [], log: {},
+    xp: 0, coins: 0, shields: 0, boostDays: 0,
+    streak: 0, longestStreak: 0,
+    lastCheckDate: null,
+    xpLedger: {},        // { 'YYYY-MM-DD': { medId|__bonus__: xpBetrag } } – macht Rücknahmen exakt
+    checkins: {},        // { 'YYYY-MM-DD': { goalId: 1..5 } } – Wochen-Wirkungscheck
+    settings: { theme: null },
+    earnedAchievements: [],
+    shieldsUsed: 0,
+  };
+}
+let state = blankState();
 
 // ─── PERSISTENCE ─────────────────────────────────────────
 function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state = { ...state, ...JSON.parse(raw) };
-  } catch(e) {}
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+  if (raw && typeof raw === 'object') {
+    /* Schema VOR dem Merge bestimmen – blankState() trägt bereits die aktuelle
+       Version, sonst hielte sich ein Altbestand fälschlich für migriert. */
+    const fromSchema = raw.schema || 3;
+    state = { ...blankState(), ...raw, schema: fromSchema };
+  }
+  migrateState();
+}
+
+function migrateState() {
   if (!state.goals) state.goals = [];
+  if (!state.log) state.log = {};
   if (!state.earnedAchievements) state.earnedAchievements = [];
-  if (!state.settings) state.settings = { notifications: false, theme: 'dark' };
+  if (!state.settings) state.settings = { theme: null };
+  if (!state.xpLedger) state.xpLedger = {};
+  if (!state.checkins) state.checkins = {};
+
+  const from = state.schema || 3;
+
+  if (from < 4) {
+    // Münzen als eigene Währung einführen. XP bleibt reiner Punktestand und
+    // wird nie mehr ausgegeben – bisher konnte ein Shield-Kauf das Level senken.
+    // Läuft genau einmal, daher Startguthaben aus den bisherigen XP ableiten.
+    state.coins = Math.max(state.coins || 0, Math.floor((state.xp || 0) / 20));
+
+    // Medikamente: Startdatum aus createdAt ableiten, neue Felder ergänzen
+    state.meds = (state.meds || []).map(m => ({
+      unitsPerDose: 1, stock: null, paused: false, pausedAt: null, endDate: null, days: [],
+      ...m,
+      startDate: m.startDate || (m.createdAt ? String(m.createdAt).slice(0, 10) : null),
+      freq: m.freq || 'daily',
+    }));
+
+    // "Längster Streak" wurde bisher nie gespeichert – einmalig aus dem Verlauf rekonstruieren
+    state.longestStreak = Math.max(state.longestStreak || 0, computeLongestStreakFromLog());
+  }
+
   // Ohne eigene Wahl der Systemeinstellung folgen statt hart auf Dunkel zu setzen
   if (!state.settings.theme)
     state.settings.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  state.schema = SCHEMA;
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast('⚠️ Speichern fehlgeschlagen – Speicher voll?');
+  }
+}
+
+// Daten dauerhaft markieren, damit der Browser sie nicht bei Platzmangel verwirft
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist(); }).catch(() => {});
 }
 
 // ─── DATE UTILS ──────────────────────────────────────────
@@ -1317,29 +1583,87 @@ function dateStr(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padSta
 function getLog(date) { return state.log[date] || {}; }
 function setLog(date, medId, value) {
   if (!state.log[date]) state.log[date] = {};
-  state.log[date][medId] = value;
+  if (value) state.log[date][medId] = true;
+  else delete state.log[date][medId];
+}
+function parseDs(ds) { return new Date(ds + 'T12:00:00'); }
+function addDays(ds, n) { const d = parseDs(ds); d.setDate(d.getDate() + n); return dateStr(d); }
+/* Interne Marker wie __shield__ sind keine Dosen und dürfen nicht mitgezählt werden */
+function realDoseKeys(dayLog) { return Object.keys(dayLog || {}).filter(k => !k.startsWith('__')); }
+
+// ─── EINNAHMEPLAN ────────────────────────────────────────
+function medById(id) { return (state.meds || []).find(m => m.id === id); }
+
+/* Ist dieses Medikament an diesem Datum laut Plan fällig?
+   Vorher wurde freq nur als Text angezeigt – ein Mo–Fr-Präparat wurde auch
+   samstags eingefordert und hat den Streak zerrissen. */
+function isMedDueOn(med, ds) {
+  if (!med) return false;
+  const start = med.startDate || (med.createdAt ? String(med.createdAt).slice(0, 10) : null);
+  if (start && ds < start) return false;
+  if (med.endDate && ds > med.endDate) return false;
+  if (med.paused && med.pausedAt && ds >= med.pausedAt) return false;
+  if (med.paused && !med.pausedAt) return false;
+  const dow = parseDs(ds).getDay(); // 0 = Sonntag
+  switch (med.freq) {
+    case 'weekdays': return dow >= 1 && dow <= 5;
+    case 'weekends': return dow === 0 || dow === 6;
+    case 'custom':   return (med.days || []).includes(dow);
+    default:         return true;
+  }
+}
+function dueMedsOn(ds) { return (state.meds || []).filter(m => isMedDueOn(m, ds)); }
+
+/* Vollständig = alle an diesem Tag fälligen Medikamente genommen.
+   Ein Tag ganz ohne fällige Einnahme ist weder vollständig noch verfehlt. */
+function isDayComplete(ds) {
+  const due = dueMedsOn(ds);
+  if (due.length === 0) return false;
+  const log = getLog(ds);
+  return due.every(m => log[m.id]);
+}
+function isDayNeutral(ds) { return dueMedsOn(ds).length === 0; }
+
+function earliestMedStart() {
+  const starts = (state.meds || [])
+    .map(m => m.startDate || (m.createdAt ? String(m.createdAt).slice(0, 10) : null))
+    .filter(Boolean).sort();
+  return starts[0] || null;
 }
 
 // ─── STREAK ──────────────────────────────────────────────
 function computeStreak() {
-  if (state.meds.length === 0) { state.streak = 0; return; }
-  let streak = 0;
-  const d = new Date();
+  if (!state.meds || state.meds.length === 0) { state.streak = 0; return; }
   const today = todayStr();
-  const todayLog = getLog(today);
-  const todayDone = state.meds.every(m => todayLog[m.id]);
-  if (!todayDone) d.setDate(d.getDate() - 1);
-
-  for (let i = 0; i < 365; i++) {
-    const ds = dateStr(d);
-    const log = getLog(ds);
-    if (state.meds.every(m => log[m.id])) {
-      streak++; d.setDate(d.getDate() - 1);
-    } else if (log['__shield__']) {
-      streak++; d.setDate(d.getDate() - 1);
-    } else break;
+  const floor = earliestMedStart();
+  let ds = today;
+  // Heute zählt erst mit, wenn es vollständig ist
+  if (!isDayComplete(today)) ds = addDays(today, -1);
+  let streak = 0;
+  for (let i = 0; i < 800; i++) {
+    if (floor && ds < floor) break;
+    if (isDayNeutral(ds)) { ds = addDays(ds, -1); continue; } // einnahmefreier Tag unterbricht nicht
+    if (isDayComplete(ds) || getLog(ds)['__shield__']) { streak++; ds = addDays(ds, -1); }
+    else break;
   }
   state.streak = streak;
+  state.longestStreak = Math.max(state.longestStreak || 0, streak);
+}
+
+/* Einmalige Rekonstruktion des Rekords aus dem Verlauf (Migration auf Schema 4) */
+function computeLongestStreakFromLog() {
+  const dates = Object.keys(state.log || {}).sort();
+  if (!dates.length || !(state.meds || []).length) return 0;
+  const end = todayStr();
+  let best = 0, run = 0, ds = dates[0];
+  for (let i = 0; i < 4000 && ds <= end; i++) {
+    if (!isDayNeutral(ds)) {
+      if (isDayComplete(ds) || getLog(ds)['__shield__']) { run++; if (run > best) best = run; }
+      else run = 0;
+    }
+    ds = addDays(ds, 1);
+  }
+  return best;
 }
 
 // ─── XP & LEVEL ──────────────────────────────────────────
@@ -1359,63 +1683,104 @@ function getLevelInfo(xp) {
   return { lvl: lvl + 1, name: cur.name, pct, xpInLevel: xp - base, xpNeeded: cap - base, next: nxt?.name };
 }
 
-function awardXP(amount) {
+/* XP ist ein reiner Punktestand und sinkt nie durch Käufe – bezahlt wird mit
+   Münzen. Vorher senkte ein Shield-Kauf das Level. Jede Gutschrift wird im
+   Ledger notiert, damit eine zurückgenommene Einnahme exakt rückbuchbar ist. */
+function awardXP(amount, date, key) {
   const mult = state.boostDays > 0 ? 2 : 1;
-  const bonus = amount * mult;
+  const gainXp = amount * mult;
+  const gainCoins = key === '__bonus__' ? COINS_PER_FULL_DAY : COINS_PER_DOSE;
   const oldLvl = getLevel(state.xp);
-  state.xp += bonus;
+  state.xp += gainXp;
+  state.coins = (state.coins || 0) + gainCoins;
+  if (date && key) {
+    if (!state.xpLedger[date]) state.xpLedger[date] = {};
+    const prev = state.xpLedger[date][key] || { x: 0, c: 0 };
+    state.xpLedger[date][key] = { x: prev.x + gainXp, c: prev.c + gainCoins };
+  }
   const newLvl = getLevel(state.xp);
   if (newLvl > oldLvl) {
     setTimeout(() => { showMilestone('🎊', `Level ${newLvl + 1}!`, `Du bist jetzt "${LEVELS[newLvl].name}"!`); launchConfetti(); }, 600);
   }
-  return bonus;
+  return gainXp;
+}
+
+/* Nimmt eine Gutschrift exakt in der Höhe zurück, in der sie erteilt wurde */
+function revokeAward(date, key) {
+  const day = state.xpLedger[date];
+  if (!day || !day[key]) return;
+  const { x = 0, c = 0 } = day[key];
+  state.xp = Math.max(0, state.xp - x);
+  state.coins = Math.max(0, (state.coins || 0) - c);
+  delete day[key];
+  if (!Object.keys(day).length) delete state.xpLedger[date];
 }
 
 // ─── GOAL PROGRESS ───────────────────────────────────────
-function getGoalProgress(goal) {
-  if (!goal.linkedMeds || goal.linkedMeds.length === 0)
-    return { done: 0, pct: 0, daysLeft: 0, isPeriod: false };
-  const todayDs = todayStr();
+/* Wird pro Render sehr oft aufgerufen (u.a. im Sortiervergleich) – daher Cache */
+let _pgCache = new Map();
+function invalidateProgressCache() { _pgCache.clear(); }
 
-  if (goal.type === 'period') {
+function getGoalProgress(goal) {
+  if (_pgCache.has(goal.id)) return _pgCache.get(goal.id);
+  const res = computeGoalProgress(goal);
+  _pgCache.set(goal.id, res);
+  return res;
+}
+
+function computeGoalProgress(goal) {
+  const linked = (goal.linkedMeds || []).map(medById).filter(Boolean);
+  const isPeriod = goal.type === 'period';
+  if (linked.length === 0)
+    return { done: 0, pct: 0, daysLeft: 0, elapsed: 0, totalDays: 0, isPeriod,
+             currentPct: 0, targetPct: goal.targetPct || 80, ended: false, succeeded: false, failed: false };
+
+  const todayDs = todayStr();
+  /* Ein Tag zählt nur, wenn an ihm überhaupt ein verknüpftes Medikament fällig
+     ist. Einnahmefreie Tage (z.B. Wochenende bei Mo–Fr) sind weder erfüllt
+     noch verfehlt und verfälschen die Quote nicht mehr. */
+  const dueOn = ds => linked.filter(m => isMedDueOn(m, ds));
+
+  if (isPeriod) {
     const startDs = goal.startDate || todayDs;
     const endDs   = goal.endDate   || todayDs;
-    const [sy, sm, sd] = startDs.split('-').map(Number);
-    const [ey, em, ed] = endDs.split('-').map(Number);
-    const endDate  = new Date(ey, em - 1, ed);
-    const totalDays = Math.round((endDate - new Date(sy, sm - 1, sd)) / 86400000) + 1;
-    const ended    = todayDs > endDs;
-    const capDs    = ended ? endDs : todayDs;
-    let count = 0, elapsed = 0;
-    for (let i = 0; i < totalDays; i++) {
-      const ds = dateStr(new Date(sy, sm - 1, sd + i));
-      if (ds > capDs) break;
+    const ended   = todayDs > endDs;
+    const capDs   = ended ? endDs : todayDs;
+    let count = 0, elapsed = 0, totalDays = 0, ds = startDs;
+    for (let i = 0; i < 4000 && ds <= endDs; i++, ds = addDays(ds, 1)) {
+      const due = dueOn(ds);
+      if (due.length === 0) continue;
+      totalDays++;                                  // geplante Einnahmetage im Zeitraum
+      if (ds > capDs) continue;
       elapsed++;
-      if (goal.linkedMeds.every(id => getLog(ds)[id])) count++;
+      if (due.every(m => getLog(ds)[m.id])) count++;
     }
     const targetPct  = goal.targetPct || 80;
     const currentPct = elapsed > 0 ? Math.round(count / elapsed * 100) : 0;
     const pct        = Math.min(100, Math.round(currentPct / targetPct * 100));
-    const todayDate  = new Date(...todayDs.split('-').map((v, i) => i === 1 ? +v - 1 : +v));
-    const daysLeft   = ended ? 0 : Math.round((endDate - todayDate) / 86400000);
-    return { done: count, pct, currentPct, targetPct, totalDays, elapsed,
-             daysLeft, ended, succeeded: ended && currentPct >= targetPct,
+    const daysLeft   = ended ? 0 : Math.max(0, Math.round((parseDs(endDs) - parseDs(todayDs)) / 86400000));
+    return { done: count, pct, currentPct, targetPct, totalDays, elapsed, daysLeft, ended,
+             succeeded: ended && currentPct >= targetPct,
              failed: ended && currentPct < targetPct, isPeriod: true };
   }
 
-  // Days goal
+  // Tage-Ziel: targetDays meint jetzt geplante Einnahmetage, nicht Kalendertage
   const startDs = goal.startDate || (goal.createdAt ? goal.createdAt.split('T')[0] : todayDs);
-  const [sy, sm, sd] = startDs.split('-').map(Number);
-  let count = 0, elapsed = 0;
-  for (let i = 0; i < goal.targetDays; i++) {
-    const ds = dateStr(new Date(sy, sm - 1, sd + i));
-    if (ds > todayDs) break;
+  const target  = goal.targetDays || 30;
+  const horizon = addDays(todayDs, 1095);
+  let count = 0, elapsed = 0, scheduled = 0, ds = startDs;
+  for (let i = 0; i < 4000 && scheduled < target && ds <= horizon; i++, ds = addDays(ds, 1)) {
+    const due = dueOn(ds);
+    if (due.length === 0) continue;
+    scheduled++;
+    if (ds > todayDs) continue;
     elapsed++;
-    if (goal.linkedMeds.every(id => getLog(ds)[id])) count++;
+    if (due.every(m => getLog(ds)[m.id])) count++;
   }
-  const daysLeft = Math.max(0, goal.targetDays - elapsed);
-  const pct = Math.min(100, Math.round(count / goal.targetDays * 100));
-  return { done: count, pct, daysLeft, isPeriod: false };
+  const daysLeft = Math.max(0, target - elapsed);
+  const pct = Math.min(100, Math.round(count / target * 100));
+  return { done: count, pct, daysLeft, elapsed, totalDays: target, isPeriod: false,
+           currentPct: pct, targetPct: 100, ended: daysLeft === 0, succeeded: pct >= 100, failed: false };
 }
 
 function isGoalComplete(goal) {
@@ -1429,25 +1794,26 @@ function anyGoalComplete(s) {
 
 function anyPerfectDay(s) {
   const today = todayStr();
-  return Object.entries(s.log || {}).some(([date, log]) => {
-    if (date > today) return false;
-    return s.meds.length > 0 && s.meds.every(m => log[m.id]);
-  });
+  return Object.keys(s.log || {}).some(date => date <= today && isDayComplete(date));
 }
 
 // ─── RENDER ──────────────────────────────────────────────
 function render() {
+  invalidateProgressCache();
   computeStreak();
   renderHeader();
   renderStats();
+  renderBanners();
   renderMeds();
   renderHomeGoals();
   renderTodayProgress();
   renderGoals();
   renderAchievements();
   renderStatsGoals();
+  renderEffect();
   renderStatsDetail();
   renderShop();
+  renderReminderTimes();
   checkAllAchievements();
   saveState();
 }
@@ -1470,39 +1836,100 @@ function renderHeader() {
 function renderStats() {
   document.getElementById('stat-streak').textContent = state.streak;
   document.getElementById('stat-xp').textContent = state.xp;
-  document.getElementById('stat-shields').textContent = state.shields;
+  document.getElementById('stat-coins').textContent = state.coins || 0;
 }
 
-function renderMeds() {
-  const list = document.getElementById('meds-list');
+/* Reichweite des Vorrats: zählt künftige Planungstage, bis der Bestand aufgebraucht ist */
+function stockInfo(med) {
+  if (med.stock == null || med.stock === '') return null;
+  const per = Number(med.unitsPerDose) || 1;
+  const doses = Math.floor(Number(med.stock) / per);
   const today = todayStr();
-  const log = getLog(today);
-  if (state.meds.length === 0) {
-    list.innerHTML = `<div class="empty"><div class="empty-icon">💊</div><p>Noch keine Medikamente.<br>Füge dein erstes hinzu!</p></div>`;
-    return;
+  if (doses <= 0) return { units: Number(med.stock), doses: 0, until: null, daysLeft: 0 };
+  let ds = today, used = 0, last = today;
+  for (let i = 0; i < 2000 && used < doses; i++) {
+    if (isMedDueOn(med, ds)) { used++; last = ds; }
+    ds = addDays(ds, 1);
   }
-  list.innerHTML = state.meds.map(med => {
-    const done = !!log[med.id];
-    return `
-    <div class="med-card ${done ? 'done' : ''}" id="card-${med.id}">
+  return { units: Number(med.stock), doses, until: last,
+           daysLeft: Math.round((parseDs(last) - parseDs(today)) / 86400000) };
+}
+
+function medStatusNote(med) {
+  const today = todayStr();
+  if (med.endDate && today > med.endDate) return `Abgesetzt seit ${fmtDate(med.endDate)}`;
+  if (med.paused) return 'Pausiert';
+  const start = med.startDate;
+  if (start && today < start) return `Beginnt am ${fmtDate(start)}`;
+  return `Heute nicht im Plan · ${freqLabel(med.freq, med.days)}`;
+}
+
+function medCardHTML(med, done, today, resting = false) {
+  const si = stockInfo(med);
+  const low = si && si.daysLeft <= 7;
+  const supply = si ? `
+    <div class="med-supply ${low ? 'low' : ''}">
+      <span>📦 Noch ${si.units} ${si.units === 1 ? 'Einheit' : 'Einheiten'}</span>
+      <span>${si.doses > 0 ? `reicht bis ${fmtDate(si.until)}` : 'aufgebraucht'}</span>
+    </div>` : '';
+
+  const actions = resting ? `
+      <div class="med-actions">
+        <button class="btn-sm accent" onclick="openEditMedModal('${med.id}')" aria-label="${esc(med.name)} bearbeiten">✏️ Bearbeiten</button>
+        <button class="btn-sm red" onclick="deleteMed('${med.id}')" aria-label="${esc(med.name)} löschen">🗑️ Löschen</button>
+      </div>` : `
+      <div class="med-actions">
+        <button class="btn-take ${done ? 'done' : ''}" onclick="${done ? `undoMed('${med.id}')` : `takeMed('${med.id}')`}"
+          aria-label="${done ? 'Einnahme zurücknehmen' : esc(med.name) + ' einnehmen'}">
+          ${done ? '✅ Eingenommen' : '💊 Einnehmen'}
+        </button>
+        <button class="btn-icon" onclick="openEditMedModal('${med.id}')" aria-label="${esc(med.name)} bearbeiten">✏️</button>
+      </div>
+      ${done ? '<div class="undo-hint">Versehentlich getippt? Auf „Eingenommen" tippen, um es zurückzunehmen.</div>' : ''}`;
+
+  return `
+    <div class="med-card ${done ? 'done' : ''} ${resting ? 'resting' : ''}" id="card-${med.id}">
       <div class="med-card-top">
         <div class="med-icon" style="background:${med.color}22;">${med.emoji}</div>
         <div class="med-info">
           <div class="med-name">${esc(med.name)}</div>
-          <div class="med-meta">${[med.dose, med.time, freqLabel(med.freq)].filter(Boolean).join(' · ')}</div>
+          <div class="med-meta">${resting ? esc(medStatusNote(med))
+            : [med.dose, med.time, freqLabel(med.freq, med.days)].filter(Boolean).map(esc).join(' · ')}</div>
         </div>
-        <div class="med-streak">🔥 ${getMedStreak(med.id)}</div>
+        ${resting ? '' : `<div class="med-streak" aria-label="Streak ${getMedStreak(med.id)} Tage">🔥 ${getMedStreak(med.id)}</div>`}
       </div>
-      <div class="streak-mini">${getLast7Dots(med.id, today)}</div>
-      <div class="med-actions">
-        <button class="btn-take ${done ? 'done' : ''}"
-          onclick="takeMed('${med.id}')" ${done ? 'disabled' : ''}>
-          ${done ? '✅ Eingenommen' : '💊 Einnehmen'}
-        </button>
-        <button class="btn-icon" onclick="deleteMed('${med.id}')" title="Löschen">🗑️</button>
-      </div>
+      ${resting ? '' : `<div class="streak-mini" aria-hidden="true">${getLast7Dots(med.id, today)}</div>`}
+      ${supply}
+      ${actions}
     </div>`;
-  }).join('');
+}
+
+let showRestingMeds = false;
+function renderMeds() {
+  const list = document.getElementById('meds-list');
+  const today = todayStr();
+  const log = getLog(today);
+  if (!state.meds || state.meds.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="empty-icon">💊</div><p>Noch keine Medikamente.<br>Füge dein erstes hinzu!</p></div>`;
+    return;
+  }
+  const due = dueMedsOn(today);
+  const dueIds = new Set(due.map(m => m.id));
+  const resting = state.meds.filter(m => !dueIds.has(m.id));
+
+  let html = due.length
+    ? due.map(med => medCardHTML(med, !!log[med.id], today)).join('')
+    : `<div class="rest-note">🌙 Heute ist planmäßig keine Einnahme fällig. Dein Streak läuft weiter.</div>`;
+
+  if (resting.length) {
+    html += `
+      <button class="archive-toggle" onclick="showRestingMeds=!showRestingMeds;renderMeds()" aria-expanded="${showRestingMeds}">
+        <span>😴 Heute nicht fällig (${resting.length})</span>
+        <span aria-hidden="true">${showRestingMeds ? '▲' : '▼'}</span>
+      </button>`;
+    if (showRestingMeds) html += resting.map(m => medCardHTML(m, false, today, true)).join('');
+  }
+  list.innerHTML = html;
 }
 
 function sortedGoals() {
@@ -1556,19 +1983,26 @@ function renderHomeGoals() {
 }
 
 function renderTodayProgress() {
+  const el = document.getElementById('today-progress');
+  if (!state.meds || state.meds.length === 0) { el.style.display = 'none'; return; }
   const today = todayStr();
   const log = getLog(today);
-  const total = state.meds.length;
-  if (total === 0) { document.getElementById('today-progress').style.display = 'none'; return; }
-  const done = state.meds.filter(m => log[m.id]).length;
-  const pct = done / total;
-  document.getElementById('today-progress').style.display = 'flex';
-  document.getElementById('ring-fill').style.strokeDashoffset = 150.8 - pct * 150.8;
-  document.getElementById('today-title').textContent = `${done}/${total} Medikamente`;
+  const due = dueMedsOn(today);
+  el.style.display = 'flex';
+
+  if (due.length === 0) {
+    document.getElementById('ring-fill').style.strokeDashoffset = 150.8;
+    document.getElementById('today-title').textContent = 'Heute einnahmefrei';
+    document.getElementById('today-sub').textContent = 'Kein Medikament im Plan';
+    return;
+  }
+  const done = due.filter(m => log[m.id]).length;
+  document.getElementById('ring-fill').style.strokeDashoffset = 150.8 - (done / due.length) * 150.8;
+  document.getElementById('today-title').textContent = `${done}/${due.length} Medikamente`;
   document.getElementById('today-sub').textContent =
     done === 0 ? 'Noch nichts eingenommen' :
-    done === total ? 'Alle eingenommen! 🎉' :
-    `Noch ${total - done} offen`;
+    done === due.length ? 'Alle eingenommen! 🎉' :
+    `Noch ${due.length - done} offen`;
 }
 
 function goalCardHTML(goal, isArchived = false) {
@@ -1618,7 +2052,7 @@ function goalCardHTML(goal, isArchived = false) {
       <div class="goal-info">
         <div class="goal-name">${esc(goal.name)}</div>
         ${goal.desc ? `<div class="goal-desc">${esc(goal.desc)}</div>` : ''}
-        ${isPeriod ? `<div class="goal-desc">${goal.startDate} – ${goal.endDate}</div>` : ''}
+        ${isPeriod ? `<div class="goal-desc">${fmtDate(goal.startDate)} – ${fmtDate(goal.endDate)}</div>` : ''}
       </div>
       <div class="goal-pct" style="color:${goal.color};">${isPeriod ? pg.currentPct : pct}%</div>
     </div>
@@ -1759,9 +2193,8 @@ function renderCalendar() {
   const firstDay = new Date(calYear, calMonth, 1);
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const startDow = (firstDay.getDay() + 6) % 7; // 0=Mon
-  const total = state.meds.length;
 
-  let perfectDays = 0, activeDays = 0;
+  let perfectDays = 0, missedDays = 0, restDays = 0;
   let html = '';
 
   // Leading empty cells
@@ -1771,34 +2204,38 @@ function renderCalendar() {
     const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     const isToday = ds === todayDs;
     const isFuture = ds > todayDs;
+    const due = dueMedsOn(ds);
 
     if (isFuture) {
       html += `<div class="cal-day future ${isToday ? 'today' : ''}">${d}</div>`;
       continue;
     }
-
-    const log = getLog(ds);
-    const done = total === 0 ? 0 : state.meds.filter(m => log[m.id]).length;
-    let cls = 'none';
-    if (total > 0) {
-      if (done === total) { cls = 'full'; perfectDays++; activeDays++; }
-      else if (done > 0) { cls = 'partial'; activeDays++; }
+    /* Tage ohne geplante Einnahme sind einnahmefrei, nicht "verpasst" */
+    if (due.length === 0) {
+      restDays++;
+      html += `<div class="cal-day rest ${isToday ? 'today' : ''}" title="${fmtDate(ds)}: einnahmefrei">${d}</div>`;
+      continue;
     }
 
+    const log = getLog(ds);
+    const done = due.filter(m => log[m.id]).length;
+    let cls = 'none';
+    if (done === due.length) { cls = 'full'; perfectDays++; }
+    else if (done > 0) cls = 'partial';
+    else { missedDays++; }
+    if (getLog(ds)['__shield__']) cls = 'shielded';
+
     html += `<div class="cal-day past ${cls} ${isToday ? 'today' : ''}"
-      title="${ds}: ${done}/${total} Medikamente"
+      title="${fmtDate(ds)}: ${done}/${due.length} Medikamente"
       onclick="openRetroForDate('${ds}')">${d}</div>`;
   }
 
   grid.innerHTML = html;
 
   if (summaryEl) {
-    if (total === 0) {
-      summaryEl.textContent = 'Noch keine Medikamente angelegt';
-    } else {
-      const pastDays = isCurrentMonth ? now.getDate() : daysInMonth;
-      summaryEl.textContent = `${perfectDays} vollständige Tage · ${activeDays} aktive Tage · ${pastDays} vergangen`;
-    }
+    if (!state.meds.length) summaryEl.textContent = 'Noch keine Medikamente angelegt';
+    else summaryEl.textContent =
+      `${perfectDays} vollständig · ${missedDays} verpasst${restDays ? ` · ${restDays} einnahmefrei` : ''}`;
   }
 }
 
@@ -1816,68 +2253,72 @@ function renderStatsDetail() {
   const el = document.getElementById('stats-detail');
   if (!el) return;
   const today = todayStr();
-  const perfectDays = Object.entries(state.log).filter(([d, log]) =>
-    d <= today && state.meds.length > 0 && state.meds.every(m => log[m.id])
-  ).length;
-  const totalDoses = Object.values(state.log).reduce((s, day) =>
-    s + Object.values(day).filter(v => v === true).length, 0);
-  el.innerHTML = `
-    <div class="settings-row"><div class="settings-label">Perfekte Tage</div><div style="font-weight:700;">${perfectDays}</div></div>
-    <div class="settings-row"><div class="settings-label">Gesamte Dosen</div><div style="font-weight:700;">${totalDoses}</div></div>
-    <div class="settings-row"><div class="settings-label">Längster Streak</div><div style="font-weight:700;">${state.streak} Tage</div></div>
-    <div class="settings-row"><div class="settings-label">Ziele erreicht</div><div style="font-weight:700;">${(state.goals||[]).filter(g=>getGoalProgress(g).pct>=100).length}</div></div>`;
+  const perfectDays = Object.keys(state.log).filter(d => d <= today && isDayComplete(d)).length;
+  /* __shield__ ist ein Marker, keine Dosis – wurde vorher mitgezählt */
+  const totalDoses = Object.values(state.log).reduce((s, day) => s + realDoseKeys(day).length, 0);
+  const reached = (state.goals || []).filter(g => {
+    const pg = getGoalProgress(g);
+    return pg.isPeriod ? pg.succeeded : pg.pct >= 100;
+  }).length;
+  const row = (label, value) =>
+    `<div class="settings-row"><div class="settings-label">${label}</div><div style="font-weight:800;font-variant-numeric:tabular-nums;">${value}</div></div>`;
+  el.innerHTML =
+    row('Perfekte Tage', perfectDays) +
+    row('Gesamte Dosen', totalDoses) +
+    row('Aktueller Streak', `${state.streak} Tage`) +
+    /* zeigte vorher fälschlich den aktuellen Streak */
+    row('Längster Streak', `${state.longestStreak || 0} Tage`) +
+    row('Ziele erreicht', reached);
 }
 
 function renderShop() {
-  const el = document.getElementById('shop-xp');
-  if (el) el.textContent = state.xp;
+  const el = document.getElementById('shop-coins');
+  if (el) el.textContent = state.coins || 0;
   const si = document.getElementById('inv-shields');
   if (si) si.textContent = state.shields;
   const bi = document.getElementById('inv-boost');
   if (bi) bi.textContent = state.boostDays;
   const shBtn = document.getElementById('buy-shield-btn');
-  if (shBtn) shBtn.disabled = state.xp < 200;
+  if (shBtn) shBtn.disabled = (state.coins || 0) < PRICE_SHIELD;
   const boBtn = document.getElementById('buy-boost-btn');
-  if (boBtn) boBtn.disabled = state.xp < 150;
+  if (boBtn) boBtn.disabled = (state.coins || 0) < PRICE_BOOST;
 }
 
 // ─── ACTIONS ─────────────────────────────────────────────
 function takeMed(medId) {
   const today = todayStr();
+  const med = medById(medId);
+  if (!med || !isMedDueOn(med, today)) return;
   if (getLog(today)[medId]) return;
   setLog(today, medId, true);
+  invalidateProgressCache();
 
-  const earned = awardXP(10);
+  if (med.stock != null && med.stock !== '')
+    med.stock = Math.max(0, Number(med.stock) - (Number(med.unitsPerDose) || 1));
+
+  const earned = awardXP(10, today, medId);
   const card = document.getElementById('card-' + medId);
   if (card) { card.classList.add('pop'); setTimeout(() => card.classList.remove('pop'), 300); }
 
-  // Check which goals this med contributes to
   const affectedGoals = (state.goals || []).filter(g => g.linkedMeds && g.linkedMeds.includes(medId));
-  let goalMsg = '';
-  if (affectedGoals.length > 0) {
-    goalMsg = ' · ' + affectedGoals.map(g => g.emoji + ' +1').join(' ');
-  }
-  showToast(`+${earned} XP ⭐${goalMsg}`);
+  const goalMsg = affectedGoals.length ? ' · ' + affectedGoals.map(g => g.emoji + ' +1').join(' ') : '';
+  showToast(`+${earned} XP ⭐ +${COINS_PER_DOSE} 🪙${goalMsg}`);
 
-  // Check all done
-  const allDone = state.meds.every(m => getLog(today)[m.id]);
-  if (allDone) {
-    awardXP(20);
+  if (isDayComplete(today)) {
+    awardXP(20, today, '__bonus__');
     launchConfetti();
     setTimeout(() => {
       computeStreak();
       const s = state.streak;
-      if (s > 0 && (s % 7 === 0 || [30, 50, 100].includes(s))) {
+      if (s > 0 && (s % 7 === 0 || [30, 50, 100, 200, 365].includes(s))) {
         showMilestone('🔥', `${s}-Tage-Streak!`, 'Du bist auf dem besten Weg zu deinen Zielen!');
       } else {
         showToast(`🎉 Alle erledigt! +20 XP Bonus!`);
       }
     }, 400);
 
-    // Check if any goal newly completed
     (state.goals || []).forEach(g => {
-      const { pct } = getGoalProgress(g);
-      if (pct >= 100 && !state.earnedAchievements.includes('goal_' + g.id)) {
+      if (getGoalProgress(g).pct >= 100 && !state.earnedAchievements.includes('goal_' + g.id)) {
         state.earnedAchievements.push('goal_' + g.id);
         setTimeout(() => {
           showMilestone(g.emoji, `Ziel erreicht!`, `"${g.name}" — Du hast dein Ziel geschafft! 🥳`);
@@ -1887,58 +2328,102 @@ function takeMed(medId) {
     });
   }
 
+  warnLowStock(med);
   render();
 }
 
-function deleteMed(id) {
-  if (!confirm('Dieses Medikament wirklich löschen?')) return;
+/* Korrektur für heute – vorher ließ sich ein Fehltipp gar nicht rückgängig
+   machen und hat das Einnahmeprotokoll dauerhaft verfälscht. */
+async function undoMed(medId) {
+  const today = todayStr();
+  if (!getLog(today)[medId]) return;
+  const ok = await confirmDialog('Einnahme zurücknehmen?',
+    'Der heutige Eintrag wird entfernt und die Gutschrift zurückgebucht.', 'Zurücknehmen');
+  if (!ok) return;
+  const med = medById(medId);
+  const wasComplete = isDayComplete(today);
+  setLog(today, medId, false);
+  invalidateProgressCache();
+  revokeAward(today, medId);
+  if (wasComplete) revokeAward(today, '__bonus__');
+  if (med && med.stock != null && med.stock !== '')
+    med.stock = Number(med.stock) + (Number(med.unitsPerDose) || 1);
+  showToast('↩️ Einnahme zurückgenommen');
+  render();
+}
+
+function warnLowStock(med) {
+  const si = stockInfo(med);
+  if (!si) return;
+  if (si.doses === 0) setTimeout(() => showToast(`📦 ${med.name}: Vorrat aufgebraucht!`), 1200);
+  else if (si.daysLeft <= 7) setTimeout(() => showToast(`📦 ${med.name} reicht nur noch bis ${fmtDate(si.until)}`), 1200);
+}
+
+async function deleteMed(id) {
+  const med = medById(id);
+  const ok = await confirmDialog('Medikament löschen?',
+    `„${med ? med.name : ''}" und alle Verknüpfungen werden entfernt. Das Einnahmeprotokoll bleibt erhalten. Wenn du das Präparat nur absetzt, nutze stattdessen „Bearbeiten → Absetzen".`,
+    'Löschen', true);
+  if (!ok) return;
   state.meds = state.meds.filter(m => m.id !== id);
   state.goals = (state.goals || []).map(g => ({ ...g, linkedMeds: (g.linkedMeds || []).filter(mid => mid !== id) }));
   render();
 }
 
-function deleteGoal(id) {
-  if (!confirm('Dieses Ziel wirklich löschen?')) return;
-  state.goals = (state.goals || []).filter(g => g.id !== id);
+async function deleteGoal(id) {
+  const g = (state.goals || []).find(x => x.id === id);
+  const ok = await confirmDialog('Ziel löschen?', `„${g ? g.name : ''}" wird dauerhaft entfernt.`, 'Löschen', true);
+  if (!ok) return;
+  state.goals = (state.goals || []).filter(x => x.id !== id);
   render();
 }
 
 function buyShield() {
-  if (state.xp < 200) { showToast('Zu wenig XP!'); return; }
-  state.xp -= 200; state.shields++;
+  if ((state.coins || 0) < PRICE_SHIELD) { showToast('Zu wenig Münzen!'); return; }
+  state.coins -= PRICE_SHIELD; state.shields++;
   showToast('🛡️ Shield gekauft!'); render();
 }
 
 function buyBoost() {
-  if (state.xp < 150) { showToast('Zu wenig XP!'); return; }
-  state.xp -= 150; state.boostDays++;
+  if ((state.coins || 0) < PRICE_BOOST) { showToast('Zu wenig Münzen!'); return; }
+  state.coins -= PRICE_BOOST; state.boostDays++;
   showToast('✨ XP-Boost aktiv!'); render();
 }
 
-function exportData() {
+function exportData(auto = false) {
   const ts = new Date().toISOString().slice(0, 10);
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `medstreak-backup-${ts}.json`;
+  a.download = `medstreak-${auto ? 'sicherung-vor-aenderung' : 'backup'}-${ts}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast('📤 Backup gespeichert!');
+  if (!auto) showToast('📤 Backup gespeichert!');
 }
 
 function importData(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
+  reader.onload = async ev => {
     try {
       const imported = JSON.parse(ev.target.result);
       if (!imported.meds || !imported.log) throw new Error('Ungültiges Format');
-      if (!confirm(`Backup vom Import laden? Aktuelle Daten werden überschrieben.`)) return;
-      state = imported;
+      const n = Object.keys(imported.log).length;
+      const ok = await confirmDialog('Backup laden?',
+        `Das Backup enthält ${plural(imported.meds.length, 'Medikament', 'Medikamente')} und ${plural(n, 'protokollierten Tag', 'protokollierte Tage')}. Deine aktuellen Daten werden überschrieben – sie werden vorher automatisch exportiert.`,
+        'Importieren', true);
+      if (!ok) { e.target.value = ''; return; }
+      exportData(true);                       // Sicherheitskopie vor dem Überschreiben
+      const theme = state.settings?.theme;
+      state = { ...blankState(), ...imported };
+      migrateState();
+      if (theme) state.settings.theme = theme;
       saveState();
-      applyTheme(state.settings?.theme || 'dark');
+      applyTheme(state.settings.theme);
+      _achievementsSilent = true;             // nicht rückwirkend feiern
       render();
+      _achievementsSilent = false;
       showToast('📥 Backup erfolgreich importiert!');
     } catch {
       showToast('⚠️ Ungültige Backup-Datei.');
@@ -1948,28 +2433,42 @@ function importData(e) {
   reader.readAsText(file);
 }
 
-function resetAll() {
-  if (!confirm('Wirklich ALLE Daten löschen?')) return;
+function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
+
+async function resetAll() {
+  const days = Object.keys(state.log || {}).length;
+  const ok = await confirmDialog('Wirklich alle Daten löschen?',
+    `${plural(days, 'protokollierter Tag', 'protokollierte Tage')}, ${plural(state.meds.length, 'Medikament', 'Medikamente')} und ${plural((state.goals || []).length, 'Ziel', 'Ziele')} werden gelöscht. Es wird vorher automatisch ein Backup exportiert. Dieser Schritt lässt sich nicht rückgängig machen.`,
+    'Alles löschen', true);
+  if (!ok) return;
+  if (days || state.meds.length) exportData(true);
+  const theme = state.settings?.theme || 'dark';
   localStorage.removeItem(STORAGE_KEY);
-  state = { meds:[], goals:[], log:{}, xp:0, shields:0, boostDays:0, streak:0, lastCheckDate:null, settings:{notifications:false,theme:'dark'}, earnedAchievements:[], shieldsUsed:0 };
-  applyTheme('dark');
+  state = blankState();
+  state.settings.theme = theme;
+  applyTheme(theme);
   render();
   showToast('Alles zurückgesetzt.');
 }
 
 // ─── ACHIEVEMENTS ─────────────────────────────────────────
+/* Beim allerersten Render nach dem Start wird still nachgetragen. Sonst
+   feuerte die App beim Öffnen oder nach einem Import rückwirkend Konfetti
+   für längst erfüllte Achievements. */
+let _achievementsSilent = true;
 function checkAllAchievements() {
-  const prev = [...state.earnedAchievements];
+  const newly = [];
   ACHIEVEMENTS.forEach(a => {
     if (!state.earnedAchievements.includes(a.id) && a.check(state)) {
       state.earnedAchievements.push(a.id);
+      newly.push(a);
     }
   });
-  ACHIEVEMENTS.forEach(a => {
-    if (!prev.includes(a.id) && state.earnedAchievements.includes(a.id)) {
-      setTimeout(() => { showMilestone(a.icon, a.name, 'Achievement freigeschaltet!'); launchConfetti(); }, 700);
-    }
-  });
+  if (_achievementsSilent || !newly.length) return;
+  newly.forEach((a, i) => setTimeout(() => {
+    showMilestone(a.icon, a.name, 'Achievement freigeschaltet!');
+    if (i === 0) launchConfetti();
+  }, 700 + i * 200));
 }
 
 // ─── MED MODAL ───────────────────────────────────────────
@@ -1983,31 +2482,122 @@ let showArchivedGoals = false;
 let showArchivedStatsGoals = false;
 let selectedGoalType = 'days';
 
+let editingMedId = null;
+let selectedMedDays = [];
+
 function openAddMedModal() {
-  selectedMedEmoji = '💊'; selectedMedColor = '#6366f1';
+  editingMedId = null;
+  document.getElementById('med-modal-title').textContent = 'Medikament hinzufügen';
+  document.getElementById('med-save-btn').textContent = 'Speichern';
+  _openMedModal({
+    emoji: '💊', color: '#6366f1', name: '', dose: '', time: '08:00',
+    freq: 'daily', days: [], startDate: todayStr(), endDate: '',
+    paused: false, stock: '', unitsPerDose: 1,
+  });
+}
+
+function openEditMedModal(medId) {
+  const med = medById(medId);
+  if (!med) return;
+  editingMedId = medId;
+  document.getElementById('med-modal-title').textContent = 'Medikament bearbeiten';
+  document.getElementById('med-save-btn').textContent = 'Änderungen speichern';
+  _openMedModal(med);
+}
+
+function _openMedModal(med) {
+  selectedMedEmoji = med.emoji || '💊';
+  selectedMedColor = med.color || '#6366f1';
+  selectedMedDays = [...(med.days || [])];
   buildEmojiGrid('med-emoji-grid', MED_EMOJIS, selectedMedEmoji, 'Med');
   buildColorGrid('med-color-grid', selectedMedColor, 'Med');
-  ['med-input-name','med-input-dose'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('med-input-time').value = '08:00';
-  document.getElementById('med-input-freq').value = 'daily';
+  document.getElementById('med-input-name').value = med.name || '';
+  document.getElementById('med-input-dose').value = med.dose || '';
+  document.getElementById('med-input-time').value = med.time || '08:00';
+  document.getElementById('med-input-freq').value = med.freq || 'daily';
+  document.getElementById('med-input-start').value = med.startDate || todayStr();
+  document.getElementById('med-input-end').value = med.endDate || '';
+  document.getElementById('med-input-stock').value = (med.stock ?? '') === null ? '' : (med.stock ?? '');
+  document.getElementById('med-input-per').value = med.unitsPerDose || 1;
+  document.getElementById('med-pause-toggle').classList.toggle('on', !!med.paused);
+  document.getElementById('med-delete-row').style.display = editingMedId ? 'block' : 'none';
+  buildMedDaysGrid();
+  syncMedFreqUI();
   openModal('add-med-modal');
-  setTimeout(() => document.getElementById('med-input-name').focus(), 300);
+  if (!editingMedId) setTimeout(() => document.getElementById('med-input-name').focus(), 300);
+}
+
+function buildMedDaysGrid() {
+  const grid = document.getElementById('med-days-grid');
+  if (!grid) return;
+  const order = [1, 2, 3, 4, 5, 6, 0]; // Mo … So
+  grid.innerHTML = order.map(i => `
+    <button class="day-btn ${selectedMedDays.includes(i) ? 'selected' : ''}"
+      aria-pressed="${selectedMedDays.includes(i)}"
+      onclick="toggleMedDay(${i})">${WEEKDAY_LABELS[i]}</button>`).join('');
+}
+function toggleMedDay(i) {
+  const at = selectedMedDays.indexOf(i);
+  if (at >= 0) selectedMedDays.splice(at, 1); else selectedMedDays.push(i);
+  buildMedDaysGrid();
+}
+function syncMedFreqUI() {
+  const f = document.getElementById('med-input-freq').value;
+  document.getElementById('med-days-group').style.display = f === 'custom' ? 'block' : 'none';
+}
+function toggleMedPause() {
+  document.getElementById('med-pause-toggle').classList.toggle('on');
 }
 
 function saveMed() {
   const name = document.getElementById('med-input-name').value.trim();
-  if (!name) { document.getElementById('med-input-name').focus(); return; }
-  state.meds.push({
-    id: 'med_' + Date.now(),
-    name, dose: document.getElementById('med-input-dose').value.trim(),
+  if (!name) { document.getElementById('med-input-name').focus(); showToast('Bitte einen Namen eingeben'); return; }
+  const freq = document.getElementById('med-input-freq').value;
+  if (freq === 'custom' && !selectedMedDays.length) { showToast('Bitte mindestens einen Wochentag wählen'); return; }
+
+  const stockRaw = document.getElementById('med-input-stock').value.trim();
+  const paused = document.getElementById('med-pause-toggle').classList.contains('on');
+  const fields = {
+    name,
+    dose: document.getElementById('med-input-dose').value.trim(),
     time: document.getElementById('med-input-time').value,
-    freq: document.getElementById('med-input-freq').value,
+    freq,
+    days: freq === 'custom' ? [...selectedMedDays] : [],
+    startDate: document.getElementById('med-input-start').value || todayStr(),
+    endDate: document.getElementById('med-input-end').value || null,
+    stock: stockRaw === '' ? null : Math.max(0, Number(stockRaw) || 0),
+    unitsPerDose: Math.max(1, Number(document.getElementById('med-input-per').value) || 1),
+    paused,
     emoji: selectedMedEmoji, color: selectedMedColor,
-    createdAt: new Date().toISOString()
-  });
+  };
+
+  if (editingMedId) {
+    const med = medById(editingMedId);
+    const wasPaused = !!med.paused;
+    Object.assign(med, fields);
+    // Pausenbeginn festhalten, damit zurückliegende Tage ihre Bewertung behalten
+    if (paused && !wasPaused) med.pausedAt = todayStr();
+    if (!paused) med.pausedAt = null;
+    showToast(`${selectedMedEmoji} ${name} aktualisiert`);
+  } else {
+    state.meds.push({
+      id: 'med_' + Date.now(),
+      createdAt: new Date().toISOString(),
+      pausedAt: paused ? todayStr() : null,
+      ...fields,
+    });
+    showToast(`${selectedMedEmoji} ${name} hinzugefügt!`);
+  }
+  editingMedId = null;
   closeModal('add-med-modal');
   render();
-  showToast(`${selectedMedEmoji} ${name} hinzugefügt!`);
+}
+
+function deleteMedFromModal() {
+  const id = editingMedId;
+  closeModal('add-med-modal');
+  editingMedId = null;
+  if (id) deleteMed(id);
 }
 
 // ─── GOAL MODAL ──────────────────────────────────────────
@@ -2191,8 +2781,24 @@ try {
   });
 } catch (e) {}
 
-function toggleNotifications() {
+/* Zeigt die eingestellten Zeiten, damit man sie in die iOS-Uhr übernehmen kann */
+function renderReminderTimes() {
+  const el = document.getElementById('reminder-times');
+  if (!el) return;
+  const act = (state.meds || []).filter(m => !m.paused && (!m.endDate || m.endDate >= todayStr()));
+  if (!act.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="reminder-list">` + act.map(m => `
+    <div class="reminder-row">
+      <span aria-hidden="true">${m.emoji}</span>
+      <span class="reminder-name">${esc(m.name)}</span>
+      <span class="reminder-time">${m.time || '—'}</span>
+      <span class="reminder-freq">${esc(freqLabel(m.freq, m.days))}</span>
+    </div>`).join('') + `</div>`;
+}
+
+function _legacyNotifications() {
   const btn = document.getElementById('notif-toggle');
+  if (!btn) return;
   state.settings.notifications = !state.settings.notifications;
   btn.classList.toggle('on', state.settings.notifications);
   if (state.settings.notifications && 'Notification' in window) {
@@ -2213,7 +2819,7 @@ function switchView(name, btn) {
   if (btn) btn.classList.add('active');
   // Beim Tab-Wechsel nach oben – sonst landet man mitten im neuen Tab
   window.scrollTo({ top: 0, behavior: 'auto' });
-  if (name === 'stats') { renderCalendar(); renderAchievements(); renderStatsDetail(); renderStatsGoals(); }
+  if (name === 'stats') { renderCalendar(); renderAchievements(); renderStatsDetail(); renderStatsGoals(); renderEffect(); }
   if (name === 'shop') renderShop();
   if (name === 'goals') renderGoals();
 }
@@ -2252,18 +2858,26 @@ function renderRetroMeds() {
   const log = getLog(ds);
   const list = document.getElementById('retro-meds-list');
   if (!ds || state.meds.length === 0) { list.innerHTML = ''; return; }
-  retroPreviousLog = Object.fromEntries(state.meds.map(m => [m.id, !!log[m.id]]));
-  list.innerHTML = state.meds.map(m => {
+  /* Nur Medikamente anbieten, die an diesem Tag überhaupt im Plan standen */
+  const due = dueMedsOn(ds);
+  if (!due.length) {
+    retroPreviousLog = {};
+    list.innerHTML = `<div class="rest-note">🌙 An diesem Tag war planmäßig keine Einnahme fällig.</div>`;
+    return;
+  }
+  retroPreviousLog = Object.fromEntries(due.map(m => [m.id, !!log[m.id]]));
+  list.innerHTML = due.map(m => {
     const taken = !!log[m.id];
     return `
     <div class="med-checkbox ${taken ? 'selected' : ''}" id="retro-mc-${m.id}"
+         role="checkbox" aria-checked="${taken}" tabindex="0"
          onclick="toggleRetroMed('${m.id}')">
-      <span class="med-checkbox-icon">${m.emoji}</span>
+      <span class="med-checkbox-icon" aria-hidden="true">${m.emoji}</span>
       <div style="flex:1;">
         <div class="med-checkbox-name">${esc(m.name)}</div>
-        <div style="font-size:12px;color:var(--muted);">${esc(m.dose || '')} · ${m.time}</div>
+        <div style="font-size:12px;color:var(--muted);">${[m.dose, m.time].filter(Boolean).map(esc).join(' · ')}</div>
       </div>
-      <div class="med-checkbox-check" id="retro-mcc-${m.id}">${taken ? '✓' : ''}</div>
+      <div class="med-checkbox-check" id="retro-mcc-${m.id}" aria-hidden="true">${taken ? '✓' : ''}</div>
     </div>`;
   }).join('');
 }
@@ -2271,13 +2885,12 @@ function renderRetroMeds() {
 function toggleRetroMed(medId) {
   const ds = document.getElementById('retro-date').value;
   if (!ds) return;
-  if (!state.log[ds]) state.log[ds] = {};
-  const cur = !!state.log[ds][medId];
-  state.log[ds][medId] = !cur;
-  // Update UI immediately without full re-render
+  const cur = !!getLog(ds)[medId];
+  setLog(ds, medId, !cur);
   const el = document.getElementById('retro-mc-' + medId);
   const check = document.getElementById('retro-mcc-' + medId);
   el.classList.toggle('selected', !cur);
+  el.setAttribute('aria-checked', String(!cur));
   check.textContent = !cur ? '✓' : '';
 }
 
@@ -2285,14 +2898,18 @@ function saveRetro() {
   const ds = document.getElementById('retro-date').value;
   if (!ds) return;
   const log = getLog(ds);
-  const newlyChecked = state.meds.filter(m => !retroPreviousLog[m.id] && !!log[m.id]).length;
-  if (newlyChecked > 0) awardXP(newlyChecked * 10);
-  saveState();
+  const due = dueMedsOn(ds);
+  let gained = 0;
+  due.forEach(m => {
+    const now = !!log[m.id], before = !!retroPreviousLog[m.id];
+    if (now && !before) gained += awardXP(10, ds, m.id);   // Nachtrag gutschreiben
+    if (!now && before) revokeAward(ds, m.id);             // Korrektur zurückbuchen
+  });
+  invalidateProgressCache();
   closeModal('retro-modal');
   render();
-  const takenCount = state.meds.filter(m => log[m.id]).length;
-  const xpNote = newlyChecked > 0 ? ` · +${newlyChecked * 10} XP` : '';
-  showToast(`✅ ${ds}: ${takenCount}/${state.meds.length} eingetragen${xpNote}`);
+  const takenCount = due.filter(m => getLog(ds)[m.id]).length;
+  showToast(`✅ ${fmtDate(ds)}: ${takenCount}/${due.length} eingetragen${gained ? ` · +${gained} XP` : ''}`);
 }
 
 // ─── MODAL HELPERS ───────────────────────────────────────
@@ -2301,29 +2918,48 @@ function closeModal(id) { document.getElementById(id).classList.remove('open'); 
 function maybeCloseModal(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
 
 // ─── HELPERS ─────────────────────────────────────────────
+/* Tage ohne geplante Einnahme sind "frei" (grau), nicht "verpasst" (rot).
+   Vorher zeigte ein gerade angelegtes Medikament sechs rote Fehltage. */
 function getLast7Dots(medId, today) {
-  return Array.from({length:7}, (_,i) => {
-    const d = new Date(); d.setDate(d.getDate() - (6 - i));
-    const ds = dateStr(d);
+  const med = medById(medId);
+  return Array.from({ length: 7 }, (_, i) => {
+    const ds = addDays(today, -(6 - i));
     const log = getLog(ds);
-    const cls = ds === today ? (log[medId] ? 'done' : 'today') : (ds > today ? '' : log[medId] ? 'done' : 'missed');
+    let cls;
+    if (!isMedDueOn(med, ds)) cls = 'rest';
+    else if (ds === today) cls = log[medId] ? 'done' : 'today';
+    else cls = log[medId] ? 'done' : 'missed';
     return `<div class="dot ${cls}"></div>`;
   }).join('');
 }
 
 function getMedStreak(medId) {
-  let s = 0;
-  const d = new Date();
+  const med = medById(medId);
+  if (!med) return 0;
   const today = todayStr();
-  if (!getLog(today)[medId]) d.setDate(d.getDate() - 1);
-  for (let i = 0; i < 365; i++) {
-    if (getLog(dateStr(d))[medId]) { s++; d.setDate(d.getDate() - 1); } else break;
+  const floor = med.startDate || (med.createdAt ? String(med.createdAt).slice(0, 10) : null);
+  let ds = today, s = 0;
+  if (!(isMedDueOn(med, today) && getLog(today)[medId])) ds = addDays(today, -1);
+  for (let i = 0; i < 800; i++) {
+    if (floor && ds < floor) break;
+    if (!isMedDueOn(med, ds)) { ds = addDays(ds, -1); continue; } // freier Tag unterbricht nicht
+    if (getLog(ds)[medId]) { s++; ds = addDays(ds, -1); } else break;
   }
   return s;
 }
 
-function freqLabel(f) {
-  return { daily:'Täglich', weekdays:'Wochentags', weekends:'Wochenende' }[f] || f;
+function freqLabel(f, days) {
+  if (f === 'custom') {
+    const d = (days || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+    return d.length ? d.map(i => WEEKDAY_LABELS[i]).join(', ') : 'Kein Tag gewählt';
+  }
+  return { daily: 'Täglich', weekdays: 'Mo–Fr', weekends: 'Sa–So' }[f] || f;
+}
+
+function fmtDate(ds) {
+  if (!ds) return '';
+  const d = parseDs(ds);
+  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
 function esc(s) {
@@ -2339,15 +2975,25 @@ function showToast(msg) {
   t._t = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
+/* Warteschlange: mehrere gleichzeitig ausgelöste Meldungen haben sich vorher
+   gegenseitig überschrieben, sodass nur die letzte sichtbar war. */
+let _msQueue = [], _msOpen = false;
 function showMilestone(emoji, title, sub) {
-  document.getElementById('milestone-emoji').textContent = emoji;
-  document.getElementById('milestone-title').textContent = title;
-  document.getElementById('milestone-sub').textContent = sub;
+  _msQueue.push({ emoji, title, sub });
+  if (!_msOpen) nextMilestone();
+}
+function nextMilestone() {
+  const m = _msQueue.shift();
+  if (!m) { _msOpen = false; return; }
+  _msOpen = true;
+  document.getElementById('milestone-emoji').textContent = m.emoji;
+  document.getElementById('milestone-title').textContent = m.title;
+  document.getElementById('milestone-sub').textContent = m.sub;
   document.getElementById('milestone-popup').classList.add('show');
 }
-
 function closeMilestone() {
   document.getElementById('milestone-popup').classList.remove('show');
+  setTimeout(nextMilestone, 300);
 }
 
 function launchConfetti() {
@@ -2365,21 +3011,232 @@ function launchConfetti() {
 // ─── DAILY CHECK ─────────────────────────────────────────
 function checkDailyReset() {
   const today = todayStr();
-  if (state.lastCheckDate && state.lastCheckDate !== today) {
+  const last = state.lastCheckDate;
+  if (last && last !== today) {
     if (state.boostDays > 0) state.boostDays--;
-    const yd = new Date(); yd.setDate(yd.getDate() - 1);
-    const yds = dateStr(yd);
-    const log = getLog(yds);
-    const allDone = state.meds.length > 0 && state.meds.every(m => log[m.id]);
-    if (!allDone && state.shields > 0) {
-      if (!state.log[yds]) state.log[yds] = {};
-      state.log[yds]['__shield__'] = true;
+    /* Alle Tage seit dem letzten Öffnen prüfen, nicht nur gestern. Vorher war
+       der Streak nach mehrtägiger Abwesenheit weg, obwohl Shields da waren. */
+    let saved = 0, ds = addDays(last, 1);
+    for (let i = 0; i < 400 && ds < today; i++, ds = addDays(ds, 1)) {
+      if (isDayNeutral(ds)) continue;                               // einnahmefrei
+      if (isDayComplete(ds) || getLog(ds)['__shield__']) continue;  // bereits gedeckt
+      if ((state.shields || 0) <= 0) break;
+      if (!state.log[ds]) state.log[ds] = {};
+      state.log[ds]['__shield__'] = true;
       state.shields--;
       state.shieldsUsed = (state.shieldsUsed || 0) + 1;
-      showToast('🛡️ Shield hat deinen Streak gerettet!');
+      saved++;
     }
+    if (saved) setTimeout(() => showToast(
+      saved === 1 ? '🛡️ Ein Shield hat deinen Streak gerettet!'
+                  : `🛡️ ${saved} Shields haben deinen Streak gerettet!`), 900);
   }
   state.lastCheckDate = today;
+}
+
+// ─── BANNER (überfällig · Wochen-Check · Vorrat) ─────────
+function renderBanners() {
+  const el = document.getElementById('banners');
+  if (!el) return;
+  const today = todayStr();
+  const out = [];
+
+  const open = dueMedsOn(today).filter(m => !getLog(today)[m.id]);
+  const nowHM = new Date().toTimeString().slice(0, 5);
+  const overdue = open.filter(m => m.time && m.time <= nowHM);
+  if (overdue.length) out.push(`
+    <div class="banner warn" role="status">
+      <span class="banner-icon" aria-hidden="true">⏰</span>
+      <div class="banner-body">
+        <b>${overdue.length === 1 ? 'Eine Einnahme ist fällig' : `${overdue.length} Einnahmen sind fällig`}</b>
+        <span>${overdue.map(m => esc(m.name) + ' · ' + m.time).join(' · ')}</span>
+      </div>
+    </div>`);
+
+  if (shouldAskCheckin()) out.push(`
+    <button class="banner action" onclick="openCheckinModal()">
+      <span class="banner-icon" aria-hidden="true">📝</span>
+      <div class="banner-body">
+        <b>Wochen-Check</b>
+        <span>Wie haben sich deine Ziele angefühlt? Dauert 10 Sekunden.</span>
+      </div>
+      <span class="banner-cta">Starten</span>
+    </button>`);
+
+  const low = (state.meds || []).map(m => ({ m, si: stockInfo(m) }))
+    .filter(x => x.si && x.si.daysLeft <= 7);
+  if (low.length) out.push(`
+    <div class="banner warn" role="status">
+      <span class="banner-icon" aria-hidden="true">📦</span>
+      <div class="banner-body">
+        <b>Vorrat wird knapp</b>
+        <span>${low.map(x => x.si.doses === 0
+          ? `${esc(x.m.name)}: aufgebraucht`
+          : `${esc(x.m.name)} bis ${fmtDate(x.si.until)}`).join(' · ')}</span>
+      </div>
+    </div>`);
+
+  el.innerHTML = out.join('');
+}
+
+// ─── WOCHEN-WIRKUNGSCHECK ────────────────────────────────
+function lastCheckinDate() {
+  const ks = Object.keys(state.checkins || {}).sort();
+  return ks.length ? ks[ks.length - 1] : null;
+}
+function daysBetween(a, b) { return Math.round((parseDs(b) - parseDs(a)) / 86400000); }
+
+function shouldAskCheckin() {
+  if (!(state.goals || []).length) return false;
+  const start = earliestMedStart();
+  if (!start || daysBetween(start, todayStr()) < 7) return false;
+  const last = lastCheckinDate();
+  return !last || daysBetween(last, todayStr()) >= 7;
+}
+
+let _checkinDraft = {};
+function openCheckinModal() {
+  _checkinDraft = {};
+  renderCheckinForm();
+  openModal('checkin-modal');
+}
+function renderCheckinForm() {
+  const list = document.getElementById('checkin-list');
+  if (!list) return;
+  const goals = (state.goals || []);
+  const use = goals.filter(g => !isGoalComplete(g));
+  const show = use.length ? use : goals;
+  if (!show.length) { list.innerHTML = `<div class="rest-note">Lege zuerst ein Ziel an.</div>`; return; }
+  list.innerHTML = show.map(g => `
+    <div class="checkin-item">
+      <div class="checkin-goal">
+        <span class="checkin-emoji" aria-hidden="true">${g.emoji}</span>
+        <div class="checkin-name">${esc(g.name)}</div>
+      </div>
+      <div class="checkin-scale" role="radiogroup" aria-label="${esc(g.name)}">
+        ${CHECKIN_SCALE.map(s => `
+          <button class="checkin-btn ${_checkinDraft[g.id] === s.v ? 'selected' : ''}"
+            role="radio" aria-checked="${_checkinDraft[g.id] === s.v}" aria-label="${s.label}"
+            onclick="setCheckin('${g.id}',${s.v})">${s.icon}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function setCheckin(goalId, v) { _checkinDraft[goalId] = v; renderCheckinForm(); }
+function saveCheckin() {
+  if (!Object.keys(_checkinDraft).length) { showToast('Bitte mindestens eine Bewertung wählen'); return; }
+  state.checkins[todayStr()] = { ..._checkinDraft };
+  closeModal('checkin-modal');
+  render();
+  showToast('📝 Wochen-Check gespeichert');
+}
+
+function checkinSeries(goalId, limit = 12) {
+  return Object.keys(state.checkins || {}).sort()
+    .filter(d => state.checkins[d] && state.checkins[d][goalId] != null)
+    .slice(-limit)
+    .map(d => ({ d, v: state.checkins[d][goalId] }));
+}
+
+/* Einnahmequote in den N Tagen vor einem Stichtag – nur geplante Tage zählen */
+function adherenceWindow(goal, endDs, days = 7) {
+  const linked = (goal.linkedMeds || []).map(medById).filter(Boolean);
+  let due = 0, done = 0;
+  for (let i = 0; i < days; i++) {
+    const ds = addDays(endDs, -i);
+    const d = linked.filter(m => isMedDueOn(m, ds));
+    if (!d.length) continue;
+    due++;
+    if (d.every(m => getLog(ds)[m.id])) done++;
+  }
+  return due ? Math.round(done / due * 100) : null;
+}
+
+function sparkPoints(values, toUnit, w, h, pad) {
+  const step = values.length > 1 ? (w - pad * 2) / (values.length - 1) : 0;
+  return values.map((v, i) => {
+    const x = pad + i * step;
+    const y = h - pad - toUnit(v) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+}
+
+function effectCardHTML(goal) {
+  const series = checkinSeries(goal.id);
+  if (series.length < 2) return '';
+  const W = 160, H = 46, P = 5;
+  const ratings = series.map(s => s.v);
+  const adher = series.map(s => adherenceWindow(goal, s.d));
+  const rPts = sparkPoints(ratings, v => (v - 1) / 4, W, H, P);
+  const aVals = adher.map(v => (v == null ? 0 : v));
+  const aPts = sparkPoints(aVals, v => v / 100, W, H, P);
+  const last = series[series.length - 1];
+  const prev = series[series.length - 2];
+  const delta = last.v - prev.v;
+  const trend = delta > 0 ? `<span class="trend up">▲ besser</span>`
+              : delta < 0 ? `<span class="trend down">▼ schlechter</span>`
+              : `<span class="trend flat">● gleich</span>`;
+  const lastAd = adher[adher.length - 1];
+  return `
+  <div class="effect-card">
+    <div class="effect-head">
+      <span class="effect-emoji" aria-hidden="true">${goal.emoji}</span>
+      <div class="effect-info">
+        <div class="effect-name">${esc(goal.name)}</div>
+        <div class="effect-sub">${CHECKIN_SCALE[last.v - 1].label} · ${trend}</div>
+      </div>
+      <div class="effect-score" style="color:${goal.color};">${last.v}<span>/5</span></div>
+    </div>
+    <svg class="effect-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="${aPts.join(' ')}" fill="none" stroke="var(--muted)" stroke-width="1.5"
+                stroke-dasharray="3 3" opacity="0.65"/>
+      <polyline points="${rPts.join(' ')}" fill="none" stroke="${goal.color}" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="effect-legend">
+      <span><i style="background:${goal.color}"></i> Empfinden</span>
+      <span><i class="dashed"></i> Einnahmequote${lastAd != null ? ` (${lastAd}%)` : ''}</span>
+      <span>${series.length} Checks</span>
+    </div>
+  </div>`;
+}
+
+function renderEffect() {
+  const sec = document.getElementById('effect-section');
+  const list = document.getElementById('effect-list');
+  if (!sec || !list) return;
+  const cards = (state.goals || []).map(effectCardHTML).filter(Boolean).join('');
+  const total = Object.keys(state.checkins || {}).length;
+  if (!cards) {
+    if (!(state.goals || []).length) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
+    list.innerHTML = `<div class="rest-note">📈 Nach zwei Wochen-Checks siehst du hier, wie sich dein Befinden im Verhältnis zur Einnahmequote entwickelt.${total ? ` Bisher: ${total}.` : ''}
+      <button class="btn-sm accent" style="margin-top:10px;" onclick="openCheckinModal()">Check jetzt ausfüllen</button></div>`;
+    return;
+  }
+  sec.style.display = 'block';
+  list.innerHTML = cards +
+    `<button class="archive-toggle" onclick="openCheckinModal()"><span>📝 Neuen Wochen-Check ausfüllen</span><span aria-hidden="true">›</span></button>`;
+}
+
+// ─── BESTÄTIGUNGSDIALOG ──────────────────────────────────
+/* Ersetzt natives confirm() – das ließ sich nicht gestalten und blockierte
+   in der PWA den gesamten Thread. */
+let _confirmResolve = null;
+function confirmDialog(title, text, okLabel = 'OK', danger = false) {
+  return new Promise(resolve => {
+    _confirmResolve = resolve;
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-text').textContent = text;
+    const ok = document.getElementById('confirm-ok');
+    ok.textContent = okLabel;
+    ok.classList.toggle('danger', !!danger);
+    openModal('confirm-modal');
+  });
+}
+function resolveConfirm(v) {
+  closeModal('confirm-modal');
+  const r = _confirmResolve; _confirmResolve = null;
+  if (r) r(v);
 }
 
 // ─── INIT ────────────────────────────────────────────────
@@ -2389,10 +3246,10 @@ checkDailyReset();
 // Apply theme before render to avoid flash
 applyTheme(state.settings.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
-// Init toggles
-document.getElementById('notif-toggle').classList.toggle('on', state.settings.notifications);
-
 render();
+renderReminderTimes();
+// Ab jetzt dürfen neu erreichte Achievements gefeiert werden
+_achievementsSilent = false;
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(reg => {
